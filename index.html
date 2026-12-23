@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Last Good Season</title>
+  <meta name="description" content="A seed library whose agents agree with other seed libraries who regrows which variety before the stored seed dies.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/ui/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#collection">Skip to the collection</a>
+  <header class="top">
+    <p class="mark"><a href="./">Last Good Season</a></p>
+    <nav aria-label="Main">
+      <a href="#collection">Collection</a>
+      <a href="#season">Season plan</a>
+      <a href="#assistant">Assistant</a>
+      <a href="start.html">Start a library</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="collection" class="collection" aria-labelledby="headline">
+      <div class="lead">
+        <p class="who"><strong id="library-name">Seed library</strong> <span id="library-place"></span> <span class="invented">Invented demo library and data</span></p>
+        <h1 id="headline">Stored seed dies slowly</h1>
+        <p class="intro">Each tray shows 100 seeds of one variety. The ones with a white root would still sprout in the year you choose. When too few living seeds are left to plant a safe population, the variety is gone.</p>
+        <p class="act"><button class="primary" id="hero-ask" type="button">Plan the season with the other libraries</button></p>
+      </div>
+      <p class="year" aria-hidden="true"><span id="year-big">2027</span></p>
+      <div class="trays" id="trays"></div>
+      <div class="ruler">
+        <label for="year">Year of sowing: <output id="year-out" for="year">2027</output></label>
+        <input id="year" type="range" min="2027" max="2045" step="1" value="2027">
+        <div class="ticks" id="ticks" aria-hidden="true"></div>
+      </div>
+      <p class="fine">Ageing is computed with the Ellis and Roberts viability equation from each lot's last germination test, seed moisture and storage temperature. <a href="#method">How it is worked out</a></p>
+    </section>
+
+    <section id="season" class="season" aria-labelledby="season-title">
+      <div class="season-head">
+        <h2 id="season-title">Who regrows what in <span class="season-year">2027</span></h2>
+        <p>Varieties of one species cross if they flower too close together, and one library has only a few plots. Rings show how far each planting must be from others of its species. Each library keeps its own records and rules, and is only asked questions.</p>
+        <div class="act">
+          <button class="primary" id="run-round" type="button">Ask the other libraries</button>
+          <button id="alone" type="button" hidden>Show our plan alone</button>
+        </div>
+        <p id="round-status" class="status" role="status"></p>
+      </div>
+      <div id="consent"></div>
+      <div class="fields" id="fields"></div>
+      <div class="outcome" id="outcome" aria-live="polite"></div>
+      <div class="below">
+        <form class="try" id="try">
+          <h3>Try a planting yourself</h3>
+          <p>The checker judges every proposal the same way, from a person, a script, a model or another site.</p>
+          <div class="row">
+            <label>Variety <select id="try-lot"></select></label>
+            <label>Plot <select id="try-plot"></select></label>
+            <button type="submit">Check and plant</button>
+          </div>
+          <p id="try-out" class="status" role="status"></p>
+        </form>
+        <div class="book" id="book">
+          <h3>Season book</h3>
+          <p id="book-text">Sign the plan when you are happy with it. It is kept in this browser only.</p>
+          <div class="row">
+            <button id="sign" type="button">Sign the season plan</button>
+            <button id="unsign" type="button" hidden>Erase the signed plan</button>
+            <button id="save-plan" type="button">Save the plan as a file</button>
+          </div>
+          <p id="book-out" class="status" role="status"></p>
+        </div>
+      </div>
+      <details class="calls" id="calls-box">
+        <summary>What was said between the sites <span id="calls-count"></span></summary>
+        <ol id="calls"></ol>
+      </details>
+      <form class="join" id="join">
+        <label for="join-url">Add a library by its address</label>
+        <div class="row">
+          <input id="join-url" type="url" placeholder="https://example.org/library/network_name" autocomplete="off">
+          <button type="submit">Add to the round</button>
+        </div>
+        <p class="status" id="join-out" role="status"></p>
+        <p id="garden-note" hidden>Other sites can call in too. <a id="garden-link" href="./">Quillon Street Garden</a>, an invented garden with its own agents, asks these libraries which variety its one plot could take.</p>
+      </form>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-title">
+      <div class="assistant-side">
+        <h2 id="assistant-title">Ask the library's agents</h2>
+        <p id="mode" class="mode"></p>
+        <details id="settings">
+          <summary>AI model settings</summary>
+          <form id="model-form">
+            <p>Use your own model service. It must accept OpenAI-style chat requests from a browser. The key stays in this page's memory, is sent only to that service, and is gone when you reload.</p>
+            <label>Service address <input id="set-router" data-agent-check="router" list="routers" autocomplete="off" spellcheck="false"></label>
+            <datalist id="routers"><option value="https://openrouter.ai/api/v1"></option><option value="http://localhost:11434/v1"></option></datalist>
+            <label>Model <input id="set-model" autocomplete="off" spellcheck="false"></label>
+            <label>API key <input id="set-key" type="password" data-agent-check="key" autocomplete="off"></label>
+            <div class="row"><button type="submit" data-agent-check="key-save">Use this model</button><button type="button" id="set-clear" hidden>Back to the fixed script</button></div>
+            <p id="set-out" class="status" role="status"></p>
+          </form>
+        </details>
+        <div class="recorded">
+          <h3>Recorded with a real model</h3>
+          <p id="recorded-note"></p>
+          <div id="recorded-list" class="row"></div>
+        </div>
+      </div>
+      <div class="chat" id="chat">
+        <ol id="messages" class="messages" aria-live="polite"></ol>
+        <div id="chat-consent"></div>
+        <div id="suggestions" class="row suggestions"></div>
+        <form id="chat-form">
+          <label for="ask">Your question to the agents</label>
+          <textarea id="ask" rows="2" data-agent-check="input"></textarea>
+          <button class="primary" type="submit" data-agent-check="send">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="method" class="method" aria-labelledby="method-title">
+      <h2 id="method-title">How it is worked out</h2>
+      <div class="method-grid">
+        <div>
+          <h3>How long seed lives</h3>
+          <p class="formula">v = K<sub>i</sub> − p / 10<sup>K<sub>E</sub> − C<sub>W</sub> log<sub>10</sub> m − C<sub>H</sub> t − C<sub>Q</sub> t²</sup></p>
+          <p>v is viability in probits after p days, m is seed moisture in percent of fresh weight, t is storage temperature in °C. The constants are published per species. Real lots differ, so a forecast never replaces a germination test.</p>
+        </div>
+        <div>
+          <h3>When a variety must be regrown</h3>
+          <p>Last chance: next season there will be fewer living seeds than the smallest safe planting needs. Due: germination has fallen to 85% of its first value, the genebank rule of FAO and IPGRI (1994). Seven of ten living seeds are assumed to become a plant.</p>
+        </div>
+        <div>
+          <h3>How plans are checked</h3>
+          <p>Isolation distances and minimum populations are the home-use values of the Organic Seed Alliance seed saving guide (2010). Planting space per plant is this project's own assumption. A plan that breaks a distance, a plot's area or a library's limit is refused, whoever proposed it.</p>
+        </div>
+      </div>
+      <div class="table-wrap"><table id="crop-table"><caption>Published values used here</caption></table></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>All libraries, places and seed lots on this site are invented for the demo. No real organisation takes part. Everything a static site publishes is public, including this library's records.</p>
+    <p><a href="agent-manifest.json">agent-manifest.json</a> <a id="network-link" href="agent-manifest.json">agent network</a> <a href="links.json">links.json</a> <a href="start.html">Start a library</a> <a href="runtime/LICENSE.txt">Runtime licence</a></p>
+  </footer>
+  <div hidden id="seed-symbols"></div>
+</body>
+</html>

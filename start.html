@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start a library, Last Good Season</title>
+  <meta name="description" content="Make a complete agentic website for a seed library in the browser, and check any agentic website.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/ui/start.js"></script>
+</head>
+<body>
+  <a class="skip" href="#kit">Skip to the form</a>
+  <header class="top">
+    <p class="mark"><a href="./">Last Good Season</a></p>
+    <nav aria-label="Main"><a href="./#collection">Collection</a><a href="./#season">Season plan</a><a href="./#assistant">Assistant</a><a href="start.html" aria-current="page">Start a library</a></nav>
+  </header>
+  <main class="page">
+    <div class="lead">
+      <h1>Give your seed library its own agents</h1>
+      <p class="intro">Fill in what you keep and where you can grow it. You get a folder of plain files: your page, your agent network, and the bridge other libraries call. No server, no account, and nothing you type leaves this browser.</p>
+    </div>
+    <div class="kit">
+      <form id="kit">
+        <div class="act"><button type="button" id="example">Fill with an example</button></div>
+        <fieldset>
+          <legend>The library</legend>
+          <div class="grid2">
+            <label>Name <input id="f-name" autocomplete="off" maxlength="60"></label>
+            <label>Place, in a few words <input id="f-place" autocomplete="off" maxlength="120"></label>
+            <label>Season to plan <input id="f-season" inputmode="numeric" value="2027"></label>
+          </div>
+          <p>Libraries that plan together measure from one shared point, so that distances between them can be checked.</p>
+          <div class="grid2">
+            <label>Kilometres east of it <input id="f-eastKm" inputmode="decimal" value="0"></label>
+            <label>Kilometres north of it <input id="f-northKm" inputmode="decimal" value="0"></label>
+            <label>Grow-outs in a season <input id="f-maxGrowOuts" inputmode="numeric" value="4"></label>
+            <label>Of these, for others <input id="f-maxGuests" inputmode="numeric" value="2"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Plots</legend>
+          <div id="plots" class="rows"></div>
+          <div><button type="button" id="add-plot">Add a plot</button></div>
+          <label class="tick"><input type="checkbox" id="f-shares" checked> Show plot positions to other libraries</label>
+        </fieldset>
+        <fieldset>
+          <legend>Varieties in the store</legend>
+          <div id="lots" class="rows"></div>
+          <div><button type="button" id="add-lot">Add a variety</button></div>
+        </fieldset>
+        <fieldset>
+          <legend>Libraries its agents may ask</legend>
+          <div id="partners" class="rows"></div>
+        </fieldset>
+        <div class="act"><button class="primary" id="make" type="submit">Make my site</button></div>
+        <p id="make-out" class="status" role="status"></p>
+        <div id="next"></div>
+        <ul id="make-report" class="report"></ul>
+      </form>
+      <div class="aside">
+        <h2>Check any agentic site</h2>
+        <p>Reads a site's public agent files the way another site would, and tests that its networks hold together. It does not run the site's page: the <a href="https://github.com/cognizant-ai-labs/agentic-web/tree/main/conformance">conformance tool of the spec</a> does that.</p>
+        <form id="check">
+          <label for="check-url">Address of the site</label>
+          <div class="row check-row"><input id="check-url" autocomplete="off" spellcheck="false"><button type="submit">Check the site</button></div>
+        </form>
+        <p id="check-out" class="status" role="status"></p>
+        <ul id="check-report" class="report"></ul>
+      </div>
+    </div>
+  </main>
+  <footer class="foot"><p>The demo libraries are invented. A static site is public: do not put anything private in its records.</p></footer>
+</body>
+</html>

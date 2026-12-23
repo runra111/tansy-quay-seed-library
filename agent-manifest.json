@@ -1,0 +1,91 @@
+{
+  "brand": "Tansy Quay Seed Library",
+  "description": "Invented demo library: A harbour hall with two walled gardens.",
+  "networks": [
+    {
+      "name": "tansy_quay_seed_library",
+      "front_man": "seed_librarian",
+      "hocon": "./tansy_quay_seed_library.network.json",
+      "description": "Which stored seed Tansy Quay Seed Library must regrow, and what it can grow for other seed libraries.",
+      "tags": [
+        "seed-library",
+        "last-good-season"
+      ],
+      "sample_queries": [
+        "Which varieties must be regrown this season, and why?",
+        "Ask Pellworth Seed Library what it could grow for us.",
+        "Agree a season plan with the other libraries."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "browser://rules",
+    "mock": true,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://runra111.github.io"
+  ],
+  "peer_policy": {
+    "mode": "open",
+    "deny_origins": [],
+    "note": "Any seed library may join, so any http(s) partner may be contacted, but only after the visitor agrees to that site."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "tansy_quay_seed_library",
+        "front_man": "seed_librarian",
+        "aliases": [
+          "tansy_quay_seed_library",
+          "tansy-quay"
+        ],
+        "url": "tansy_quay_seed_library"
+      }
+    ],
+    "imports": [
+      "guest_library"
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": true,
+    "direct_byok": true
+  },
+  "actions": {
+    "version": 1,
+    "module": "./js/agents/site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_due_list",
+      "offer_grow_outs",
+      "check_plan",
+      "forecast_germination",
+      "get_season_plan",
+      "run_season_round",
+      "draft_planting",
+      "sign_season_plan"
+    ],
+    "effects": {
+      "read": [
+        "get_due_list",
+        "offer_grow_outs",
+        "check_plan",
+        "forecast_germination",
+        "get_season_plan"
+      ],
+      "write": [
+        "run_season_round",
+        "draft_planting"
+      ],
+      "irreversible": [
+        "sign_season_plan"
+      ]
+    }
+  }
+}

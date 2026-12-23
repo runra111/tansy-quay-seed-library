@@ -1,0 +1,133 @@
+{
+  "slug": "tansy-quay",
+  "network": "tansy_quay_seed_library",
+  "name": "Tansy Quay Seed Library",
+  "place": "A harbour hall with two walled gardens",
+  "season": 2027,
+  "position": {
+    "eastKm": 9.4,
+    "northKm": 2.1
+  },
+  "sharesPlotPositions": true,
+  "rules": {
+    "maxGrowOuts": 4,
+    "maxGuests": 2,
+    "refuses": []
+  },
+  "plots": [
+    {
+      "code": "T1",
+      "x": -260,
+      "y": -180,
+      "areaM2": 50,
+      "note": "Net loft garden"
+    },
+    {
+      "code": "T2",
+      "x": 330,
+      "y": 210,
+      "areaM2": 40,
+      "note": "Chapel garden"
+    }
+  ],
+  "outside": [
+    {
+      "species": "Zea mays",
+      "x": 420,
+      "y": 340,
+      "note": "a sweetcorn field"
+    }
+  ],
+  "collection": [
+    {
+      "id": "tan-squash-buoy",
+      "name": "Harbour Buoy squash",
+      "species": "Cucurbita pepo",
+      "seeds": 53,
+      "initial": 0.94,
+      "test": {
+        "date": "2025-03-01",
+        "germination": 0.83
+      },
+      "store": {
+        "moisture": 7.5,
+        "celsius": 15
+      }
+    },
+    {
+      "id": "tan-squash-lamp",
+      "name": "Lamplighter squash",
+      "species": "Cucurbita pepo",
+      "seeds": 45,
+      "initial": 0.95,
+      "test": {
+        "date": "2025-03-01",
+        "germination": 0.88
+      },
+      "store": {
+        "moisture": 7.5,
+        "celsius": 15
+      }
+    },
+    {
+      "id": "tan-squash-keel",
+      "name": "Keel Green squash",
+      "species": "Cucurbita pepo",
+      "seeds": 57,
+      "initial": 0.95,
+      "test": {
+        "date": "2025-03-01",
+        "germination": 0.8
+      },
+      "store": {
+        "moisture": 7.5,
+        "celsius": 15
+      }
+    },
+    {
+      "id": "tan-cowpea-gull",
+      "name": "Gull Eye cowpea",
+      "species": "Vigna unguiculata",
+      "seeds": 99,
+      "initial": 0.97,
+      "test": {
+        "date": "2022-04-01",
+        "germination": 0.88
+      },
+      "store": {
+        "moisture": 11,
+        "celsius": 18
+      }
+    },
+    {
+      "id": "tan-lettuce-sill",
+      "name": "Windowsill lettuce",
+      "species": "Lactuca sativa",
+      "seeds": 400,
+      "initial": 0.97,
+      "test": {
+        "date": "2024-04-01",
+        "germination": 0.88
+      },
+      "store": {
+        "moisture": 6.5,
+        "celsius": 17
+      }
+    },
+    {
+      "id": "tan-beet-anchor",
+      "name": "Anchor Rust beet",
+      "species": "Beta vulgaris",
+      "seeds": 420,
+      "initial": 0.9,
+      "test": {
+        "date": "2021-04-01",
+        "germination": 0.8
+      },
+      "store": {
+        "moisture": 10.5,
+        "celsius": 18
+      }
+    }
+  ]
+}
